@@ -1,0 +1,93 @@
+### ===========================================
+### BIZNEST API TESTING - ALL ENDPOINTS
+### ===========================================
+
+### 1. HEALTH CHECK
+GET http://localhost:8080/api/test/health
+
+### ===========================================
+### 2. AUTHENTICATION ENDPOINTS
+### ===========================================
+
+### Login as Admin (OWNER)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@biznest.com",
+  "password": "hello"
+}
+
+### Login as Manager
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager@biznest.com",
+  "password": "manager123"
+}
+
+### Login as Employee
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "employee@biznest.com",
+  "password": "employee123"
+}
+
+### Register New User
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "New Employee",
+  "email": "newuser@biznest.com",
+  "password": "newpass123",
+  "role": "EMPLOYEE"
+}
+
+### ===========================================
+### 3. USER MANAGEMENT (Requires Authentication)
+### ===========================================
+### Note: Add Authorization header with JWT token from login
+
+### Get All Users (OWNER only)
+GET http://localhost:8080/api/users
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get User by ID (OWNER/MANAGER)
+GET http://localhost:8080/api/users/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Update User (OWNER/MANAGER)
+PUT http://localhost:8080/api/users/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "name": "Updated Admin",
+  "email": "admin@biznest.com",
+  "role": "OWNER",
+  "active": true,
+  "approved": true
+}
+
+### Delete User (OWNER only)
+DELETE http://localhost:8080/api/users/2
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Approve User (OWNER only)
+PUT http://localhost:8080/api/users/3/approve
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Get Users by Role (OWNER only)
+GET http://localhost:8080/api/users/role/EMPLOYEE
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### ===========================================
+### 4. TEST CREDENTIALS
+### ===========================================
+### Admin: admin@biznest.com / hello
+### Manager: manager@biznest.com / manager123
+### Employee: employee@biznest.com / employee123

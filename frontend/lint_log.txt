@@ -1,0 +1,52 @@
+﻿
+> frontend@0.0.0 lint
+> eslint .
+
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\components\layout\Navbar.jsx
+  52:13  error  Parsing error: Unexpected token -
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\components\layout\Sidebar.jsx
+  1:17  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\context\AuthContext.jsx
+  14:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  12 |         const storedUser = localStorage.getItem('user');
+  13 |         if (token && storedUser) {
+> 14 |             setUser(JSON.parse(storedUser));
+     |             ^^^^^^^ Avoid calling setState() directly within an effect
+  15 |         }
+  16 |         setLoading(false);
+  17 |     }, [token]);  react-hooks/set-state-in-effect
+  63:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-refresh/only-export-components
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\pages\auth\Register.jsx
+  3:8  error  'api' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\pages\dashboards\ManagerDashboard.jsx
+  40:58  error  'e' is defined but never used     no-unused-vars
+  41:61  error  'e' is defined but never used     no-unused-vars
+  52:64  error  'e' is defined but never used     no-unused-vars
+  53:65  error  'e' is defined but never used     no-unused-vars
+  71:45  error  'Icon' is defined but never used  no-unused-vars
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\pages\dashboards\OwnerDashboard.jsx
+  77:45  error  'Icon' is defined but never used  no-unused-vars
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\pages\manager\FinanceManagement.jsx
+   7:12  error  'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u       no-unused-vars
+  57:11  error  'handleDelete' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  57:33  error  'id' is defined but never used                                                                no-unused-vars
+
+C:\EclipseJavaPrograms\biznest-backend\frontend\src\pages\owner\UserManagement.jsx
+  7:12  error  'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 15 problems (15 errors, 0 warnings)
+
